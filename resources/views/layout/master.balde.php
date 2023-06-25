@@ -1,7 +1,0 @@
-<!DOCTYPE html>
-<html lang="en">
-    @include('layout.head')
-<body>
-    hello
-</body>
-</html>
