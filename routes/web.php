@@ -14,9 +14,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('home');
+    return view('login');
 });
-Route::get('/inventory', function () {
+Route::get('/home', function () {
     return view('home');
 });
 Route::get('/staff', function () {
@@ -30,6 +30,9 @@ Route::get('/products', function () {
 });
 Route::get('/supplies', function () {
     return view('home');
+});
+Route::get('/signup', function () {
+    return view('signup');
 });
 
 
