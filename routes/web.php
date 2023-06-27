@@ -16,3 +16,21 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('home');
 });
+Route::get('/inventory', function () {
+    return view('home');
+});
+Route::get('/staff', function () {
+    return view('home');
+});
+Route::get('/invoice', function () {
+    return view('home');
+});
+Route::get('/products', function () {
+    return view('home');
+});
+Route::get('/supplies', function () {
+    return view('home');
+});
+
+
+
