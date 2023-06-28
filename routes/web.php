@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\pos_controller;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,9 +13,14 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::get('/', function () {
+Route::post('/sign-up', [pos_controller::class, 'signUp'])->middleware('restrictLogin');
+Route::post('/log-in', [pos_controller::class, 'signUp'])->middleware('restrictLogin');
+Route::get('/', [pos_controller::class, 'home'])->middleware('homepage');
+Route::get('/login', function () {
     return view('login');
+});
+Route::get('/signup', function () {
+    return view('signup');
 });
 Route::get('/home', function () {
     return view('home');
@@ -31,9 +37,7 @@ Route::get('/products', function () {
 Route::get('/supplies', function () {
     return view('home');
 });
-Route::get('/signup', function () {
-    return view('signup');
-});
+
 
 
 
