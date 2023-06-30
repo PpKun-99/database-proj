@@ -6,6 +6,7 @@ use App\Models\pos_model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
 
 class pos_controller extends Controller
 {
@@ -27,11 +28,11 @@ class pos_controller extends Controller
         $staff = new pos_model();
         $staff->username = trim($username);
         $staff->email = strtolower(trim($email));
-        $staff->password = $password;
+        $staff->password = Hash::make($password);
         $staff->save();
         $this->logIn($request);
 
-        return response()->json(['success' => ['message' => 'Sign up successfully']], 200);
+        return view('login');
     }
 
     public function logIn(Request $request){
@@ -53,14 +54,12 @@ class pos_controller extends Controller
             }
             if (Auth::guard('staff') -> attempt(['email' => $email, 'password' => $password])) {
                 $staff = pos_model::where('email', $email)->first();
-                if ($staff->status == 0) {
-                    return response()->json(['errors' => ['message' => 'Your account is banned']], 403); // 403: Forbidden
-                }
-                $token = $staff->createToken(time())->plainTextToken;
-                $staff->api_token = $token;
-                $staff->save();
+                // if ($staff->status == 0) {
+                //     return response()->json(['errors' => ['message' => 'Your account is banned']], 403); // 403: Forbidden
+                // }
+            
                 $request->session()->regenerate();
-                return response()->json(['success' => ['message' => 'Login successfully'], 'token' => $token], 200);
+                return view('home');
             } else {
                 return response()->json(['errors' => ['unmatched' => 'Email and password were not matched']], 401);
             }

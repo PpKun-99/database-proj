@@ -14,14 +14,15 @@ use Illuminate\Support\Facades\Route;
 |
 */
 Route::post('/sign-up', [pos_controller::class, 'signUp'])->middleware('restrictLogin');
-Route::post('/log-in', [pos_controller::class, 'signUp'])->middleware('restrictLogin');
+Route::post('/log-in', [pos_controller::class, 'logIn'])->middleware('restrictLogin');
 Route::get('/', [pos_controller::class, 'home'])->middleware('homepage');
+
 Route::get('/login', function () {
     return view('login');
-});
+})->middleware('restrictLogin')->name('login');
 Route::get('/signup', function () {
     return view('signup');
-});
+})->middleware('restrictLogin');
 Route::get('/home', function () {
     return view('home');
 });
