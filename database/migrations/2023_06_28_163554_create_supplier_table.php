@@ -20,7 +20,7 @@ class CreateSupplierTable extends Migration{
             $table->string('supplier_address', 255);
             $table->string('supplier_email',100);
             $table->unsignedInteger('user_id');
-
+            $table->timestamps();
             $table->foreign('user_id')->references('user_id')->on('staff');
         });
     }

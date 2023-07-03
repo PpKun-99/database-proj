@@ -17,15 +17,19 @@ Route::post('/sign-up', [pos_controller::class, 'signUp'])->middleware('restrict
 Route::post('/log-in', [pos_controller::class, 'logIn'])->middleware('restrictLogin');
 Route::get('/', [pos_controller::class, 'home'])->middleware('homepage');
 
+
+Route::post('/save-category', [pos_controller::class,'addCategory']);
+
+Route::get('/home', [pos_controller::class,'getCategory']);
+Route::post('/saveproduct', [pos_controller::class,'addProduct']);
+
 Route::get('/login', function () {
     return view('login');
 })->middleware('restrictLogin')->name('login');
 Route::get('/signup', function () {
     return view('signup');
 })->middleware('restrictLogin');
-Route::get('/home', function () {
-    return view('home');
-});
+
 Route::get('/staff', function () {
     return view('home');
 });

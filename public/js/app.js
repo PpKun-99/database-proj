@@ -1,3 +1,16 @@
+function showAddCategoryForm() {
+  var targetDiv = document.getElementById("addcategory");
+  
+  // If the div is currently hidden, show it
+  if (targetDiv.style.display === "none") {
+    targetDiv.style.display = "block";
+  } else {
+    // Otherwise, hide it
+    targetDiv.style.display = "none";
+  }
+}
+
+
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 

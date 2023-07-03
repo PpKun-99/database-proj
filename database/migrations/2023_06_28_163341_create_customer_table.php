@@ -19,6 +19,7 @@ class CreateCustomerTable extends Migration
             $table->string('customer_name', 100);
             $table->string('contact', 100);
             $table->string('address', 255);
+            $table->timestamps();
         });
     }
 

@@ -16,12 +16,14 @@ class CreateProductTable extends Migration
         Schema::create('product', function (Blueprint $table) {
             $table->increments('product_id');
             $table->string('product_name', 100);
-            $table->float('product_sold_price');
+            $table->float('product_purchased_price');
             $table->unsignedInteger('category_id');
-            $table->unsignedInteger('inventory_id');
+            $table->string('product_image', 100);
+            $table->timestamps();
+            // $table->unsignedInteger('inventory_id');
 
             $table->foreign('category_id')->references('category_id')->on('productCategory');
-            $table->foreign('inventory_id')->references('inventory_id')->on('inventory');
+            // $table->foreign('inventory_id')->references('inventory_id')->on('inventory');
         });
     }
 
