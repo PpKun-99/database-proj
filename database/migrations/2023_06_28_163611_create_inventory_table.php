@@ -17,12 +17,13 @@ class CreateInventoryTable extends Migration
             $table->increments('inventory_id');
             $table->integer('product_id');
             $table->integer('quantity');
-            $table->float('product_purchase_price');
+            $table->float('product_sold_price');
             $table->date('purchasing_date');
-            $table->float('product_discount');
+            // $table->float('product_discount');
             $table->unsignedInteger('supplier_id');
             $table->unsignedInteger('unit_id');
             $table->unsignedInteger('user_id');
+            $table->timestamps();
 
             $table->foreign('supplier_id')->references('supplier_id')->on('supplier');
             $table->foreign('unit_id')->references('unit_id')->on('productUnit');

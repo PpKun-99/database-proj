@@ -21,7 +21,7 @@ class CreateInvoiceTable extends Migration
             $table->float('grand_total');
             $table->unsignedInteger('user_id');
             $table->unsignedInteger('customer_id');
-
+            $table->timestamps();
             $table->foreign('user_id')->references('user_id')->on('staff');
             $table->foreign('customer_id')->references('customer_id')->on('customer');
         });
