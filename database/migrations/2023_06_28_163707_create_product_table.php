@@ -18,10 +18,8 @@ class CreateProductTable extends Migration
             $table->string('product_name', 100);
             $table->float('product_sold_price');
             $table->unsignedInteger('category_id');
-            $table->unsignedInteger('inventory_id');
 
             $table->foreign('category_id')->references('category_id')->on('productCategory');
-            $table->foreign('inventory_id')->references('inventory_id')->on('inventory');
         });
     }
 
