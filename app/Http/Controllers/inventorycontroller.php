@@ -27,9 +27,9 @@ class InventoryController extends Controller
      */
     public function create()
     {
-        // $user_id = Auth::id();
-        // return view('inventory.create', compact('user_id'));
-        return view('inventory.create');
+        $user_id = Auth::guard('staff')->user()->user_id;
+        return view('inventory.create', compact('user_id'));
+        // return view('inventory.create');
     }
 
     /**
@@ -51,7 +51,7 @@ class InventoryController extends Controller
         $inventory->user_id = $request->input('user_id');
 
         // Set the user_id based on the currently authenticated staff
-        // $inventory->user_id = Auth::id();
+        $inventory->user_id = Auth::guard('staff')->user()->user_id;
 
         $inventory->save();
 
@@ -101,7 +101,7 @@ class InventoryController extends Controller
         $inventory->supplier_id = $request->input('supplier_id');
         $inventory->unit_id = $request->input('unit_id');
         $inventory->user_id = $request->input('user_id');
-        
+
         // Set the user_id based on the currently authenticated staff
         // $inventory->user_id = Auth::id();
         $inventory->save();

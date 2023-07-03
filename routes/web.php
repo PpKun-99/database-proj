@@ -40,7 +40,28 @@ Route::get('/supplies', function () {
     return view('home');
 });
 
+// Route::middleware(['web', 'auth'])->group(function () {
+//     Route::resource('inventory', inventorycontroller::class);
+
+//     Route::get('/home', function () {
+//         return view('home');
+//     });
+//     Route::get('/staff', function () {
+//         return view('home');
+//     });
+//     Route::get('/invoice', function () {
+//         return view('home');
+//     });
+//     Route::get('/products', function () {
+//         return view('home');
+//     });
+//     Route::get('/supplies', function () {
+//         return view('home');
+//     });
+// });
+
 Route::resource('inventory', inventorycontroller::class);
+// Route::middleware(['auth'])->resource('inventory', inventorycontroller::class);
 
 
 
