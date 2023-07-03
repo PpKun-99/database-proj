@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\pos_controller;
+use App\Http\Controllers\inventorycontroller;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,6 +39,8 @@ Route::get('/products', function () {
 Route::get('/supplies', function () {
     return view('home');
 });
+
+Route::resource('inventory', inventorycontroller::class);
 
 
 

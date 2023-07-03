@@ -18,7 +18,6 @@ class CreateStaffTable extends Migration{
             $table->string('email', 255);
             $table->string('password',100);
             $table->timestamps();
-            $table->string('user_token',255);
         });
     }
 
