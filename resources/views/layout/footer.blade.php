@@ -1,5 +1,5 @@
 
-<footer class="bg-white rounded-lg shadow dark:bg-gray-900 m-4">
+<footer class="rounded-lg shadow bg-gray-800 m-4">
     <div class="w-full h-max max-w-screen-xl mx-auto p-4 md:py-8">
         <div class="sm:flex sm:items-center sm:justify-between">
             <a href="https://flowbite.com/" class="flex items-center mb-4 sm:mb-0">

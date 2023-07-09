@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\pos_controller;
 use App\Http\Controllers\inventorycontroller;
+use App\Http\Controllers\ShowItemsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -67,6 +68,7 @@ Route::get('/supplies', function () {
 Route::resource('inventory', inventorycontroller::class);
 // Route::middleware(['auth'])->resource('inventory', inventorycontroller::class);
 
+Route::resource('showAll', ShowItemsController::class);
 
 
 
