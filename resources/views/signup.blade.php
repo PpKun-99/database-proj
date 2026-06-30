@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <title>POS System</title>
-</head>
-<body>
-<section class="bg-white">
-  <div class="py-8 px-4 mx-auto max-w-2xl lg:py-16">
+@extends('layout.master')
+
+@section ('content')
+<section class="">
+  <div class="py-8 px-4 mx-auto max-w-2xl lg:py-16 bg-white">
       <h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">Sign Up</h2>
       
       <form action="{{url('/sign-up')}}" method="POST">
@@ -37,5 +31,4 @@
       </form>
   </div>
 </section>
-</body>
-</html>
+@endsection
